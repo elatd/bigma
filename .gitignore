@@ -1,0 +1,7 @@
+node_modules/
+dist/
+target/
+demo-archive/
+src-tauri/gen/
+.DS_Store
+release/

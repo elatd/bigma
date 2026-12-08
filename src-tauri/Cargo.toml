@@ -1,0 +1,25 @@
+[package]
+name = "bigma"
+description = "Bigma — archive your Figma account to your own computer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+bigma-core = { path = "../crates/bigma-core" }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+tokio-util = "0.7"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Power"] }

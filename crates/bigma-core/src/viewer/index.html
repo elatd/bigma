@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Bigma — Figma archiver">
+<title>Figma Archive</title>
+<style>
+:root{
+  --bg:#e3e3e3;--bg-elev:#f4f4f4;--panel:#d9d9d9;--panel-2:#cfcfcf;--line:#cbcbcb;--line-strong:#b0b0b0;--rule:#111111;
+  --text:#111111;--muted:#545454;--faint:#737373;
+  --accent:#0a3cff;--accent-strong:#002ed6;--accent-soft:#d3ddff;--accent-ink:#0a2aa8;
+  --ok:#0a3cff;--ok-soft:#d3ddff;--warn:#c24e00;--warn-soft:#f3dccb;--bad:#d4201a;--bad-soft:#f5d4d1;
+  --shadow-sm:none;--shadow:0 12px 28px -18px rgba(0,0,0,.35);
+  --radius:10px;--radius-sm:6px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --checker:repeating-conic-gradient(#0000000a 0 25%,transparent 0 50%) 50%/16px 16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1a1a;--bg-elev:#232323;--panel:#2a2a2a;--panel-2:#333333;--line:#333333;--line-strong:#474747;--rule:#e8e8e8;
+    --text:#f0f0f0;--muted:#a8a8a8;--faint:#808080;
+    --accent:#4a70ff;--accent-strong:#7d98ff;--accent-soft:#1c2758;--accent-ink:#cdd8ff;
+    --ok:#7d98ff;--ok-soft:#1c2758;--warn:#f08a3c;--warn-soft:#3a2614;--bad:#ff6b62;--bad-soft:#3d1a18;
+    --shadow-sm:none;--shadow:0 14px 34px -18px rgba(0,0,0,.7);
+    --checker:repeating-conic-gradient(#ffffff0c 0 25%,transparent 0 50%) 50%/16px 16px;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);height:100vh}
+/* Top bar */
+.top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--rule);background:var(--bg);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;min-width:228px;text-decoration:none}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.brand span{color:var(--muted);font-size:12px;display:block;margin-top:-3px}
+.search{flex:1;max-width:560px;position:relative}
+.search input{width:100%;height:38px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--text);padding:0 12px 0 36px;font:inherit;box-shadow:var(--shadow-sm)}
+.search input::placeholder{color:var(--faint)}
+.search svg{position:absolute;left:11px;top:11px;width:16px;height:16px;color:var(--faint)}
+.search kbd{position:absolute;right:10px;top:9px;font:11px var(--sans);color:var(--faint);border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px;background:var(--panel)}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:5px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.neutral{background:var(--panel);color:var(--muted)}
+.pill svg{width:14px;height:14px}
+.menu-btn{display:none;border:0;background:transparent;padding:6px;border-radius:8px}
+/* Sidebar */
+.side{border-right:1px solid var(--line);overflow:auto;padding:14px 12px 40px;background:var(--bg)}
+.side h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:18px 10px 6px;font-weight:650}
+.nav a,.nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--text);cursor:pointer;font-size:13.5px}
+.nav a:hover,.nav button:hover{background:var(--panel)}
+.nav a.active{background:var(--accent);color:#fff;font-weight:600}
+.nav .count{margin-left:auto;color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+.nav .ico{width:16px;height:16px;flex:none;color:var(--muted)}
+.nav a.active .ico,.nav a.active .count{color:#fff}
+.nav .team{font-weight:600}
+.nav .proj{padding-left:32px;font-size:13px;color:var(--muted)}
+.nav .proj.active{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px}
+.chip{border:1px solid var(--line-strong);background:var(--bg-elev);border-radius:5px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+.chip:hover{border-color:var(--line-strong)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip small{opacity:.65;margin-left:3px}
+/* Main */
+main{overflow:auto;scroll-behavior:smooth}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 32px 80px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:6px 0 26px}
+.hero h1{font-weight:600;font-size:36px;letter-spacing:-.035em;margin:0 0 6px;line-height:1.05}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:transparent;border:0;border-left:1px solid var(--line-strong);border-radius:0;padding:4px 16px;min-width:96px}
+.stat b{display:block;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.stat span{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.group{margin:34px 0 10px}
+.group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.group-head h2{font-weight:600;font-size:22px;margin:0;letter-spacing:-.025em}
+.group-head h3{font-size:15px;margin:0;font-weight:650}
+.group-head .sub{color:var(--muted);font-size:13px}
+.group-head a{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none}
+.group-head a:hover{color:var(--accent-strong)}
+.proj-block{margin:10px 0 26px}
+.proj-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:650;color:var(--text);text-decoration:none}
+.proj-title .ico{width:16px;height:16px;color:var(--faint)}
+.proj-title span{color:var(--faint);font-weight:500}
+/* File cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{display:block;text-decoration:none;border-radius:var(--radius);background:var(--bg-elev);border:1px solid var(--line);overflow:hidden;transition:border-color .12s}
+.card:hover{border-color:var(--rule)}
+.cover{aspect-ratio:16/10;background:var(--panel);position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.cover .glyph{width:42px;height:42px;color:var(--faint)}
+.card .body{padding:11px 13px 13px}
+.card .title{font-weight:620;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{color:var(--muted);font-size:12.5px;margin-top:3px;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap}
+.badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:4px;background:var(--bg-elev);border:1px solid var(--line);color:var(--muted)}
+.badge svg{width:12px;height:12px}
+.status-dot{position:absolute;right:8px;top:8px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:4px}
+.status-dot.partial{background:var(--warn-soft);color:var(--warn)}
+.status-dot.failed{background:var(--bad-soft);color:var(--bad)}
+.status-dot.removed{background:var(--panel-2);color:var(--muted)}
+/* Screen tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px 14px}
+.tile{border:0;background:transparent;padding:0;text-align:left;cursor:zoom-in;min-width:0}
+.tile .frame{aspect-ratio:4/5;border-radius:6px;background:var(--panel);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .12s}
+.tile:hover .frame{border-color:var(--rule)}
+.tile img{max-width:100%;max-height:100%;object-fit:contain}
+.tile .frame.checker{background:var(--checker),var(--panel)}
+.tile .name{font-size:12.5px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.tile .where{font-size:11.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .missing{font-size:12px;color:var(--faint);padding:10px;text-align:center}
+.section-label{font-size:12px;color:var(--muted);margin:18px 0 10px;display:flex;align-items:center;gap:6px;font-weight:600;letter-spacing:.01em}
+.section-label svg{width:14px;height:14px;color:var(--faint)}
+/* File view */
+.crumbs{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--accent-strong)}
+.file-hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-bottom:22px}
+.file-hero h1{font-size:38px;letter-spacing:-.035em;line-height:1.05;margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.file-hero .cover-lg{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:16/10;box-shadow:var(--shadow)}
+.file-hero .cover-lg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin:6px 0 16px}
+.facts b{color:var(--text);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg-elev);text-decoration:none;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--rule)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn.primary:hover{border-color:var(--accent-strong)}
+.btn svg{width:15px;height:15px}
+.notice{border-radius:8px;padding:12px 14px;margin:14px 0;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.notice svg{width:18px;height:18px;flex:none;margin-top:1px}
+.notice.warn{background:var(--warn-soft);color:var(--text)}
+.notice.warn svg{color:var(--warn)}
+.notice.bad{background:var(--bad-soft)}
+.notice.bad svg{color:var(--bad)}
+.notice.info{background:var(--panel)}
+.notice.ok{background:var(--ok-soft)}
+.notice.ok svg{color:var(--ok)}
+.notice b{font-weight:650}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
+.tabs a{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:var(--text);border-color:var(--accent)}
+.tabs a small{color:var(--faint);font-weight:500;margin-left:4px}
+.page{margin:6px 0 40px;scroll-margin-top:20px}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.page-head h3{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.page-head .sub{color:var(--faint);font-size:12.5px}
+.page-head .links{margin-left:auto;display:flex;gap:6px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--bg-elev)}
+.seg button{border:0;background:transparent;padding:5px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff;font-weight:600}
+.canvas{position:relative;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;margin-bottom:10px}
+.canvas .cm{position:absolute;border:0;padding:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:zoom-in;overflow:hidden;border-radius:2px}
+.canvas .cm img{width:100%;height:100%;object-fit:cover;object-position:top}
+.canvas .cm:hover{outline:2px solid var(--accent);z-index:2}
+.canvas .cm .lbl{position:absolute;left:0;bottom:100%;font-size:10px;white-space:nowrap;color:var(--muted);transform-origin:left bottom}
+.page-preview{border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;background:var(--panel);cursor:zoom-in}
+.page-preview img{width:100%;height:auto;max-height:620px;object-fit:contain}
+.kv{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg-elev)}
+.kv div{padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.kv div:nth-last-child(-n+2){border-bottom:0}
+.kv .k{color:var(--muted);background:color-mix(in srgb,var(--panel) 50%,transparent)}
+.kv code,.mono{font-family:var(--mono);font-size:12px}
+table.list{width:100%;border-collapse:collapse;background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+table.list th,table.list td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.list th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:650;background:color-mix(in srgb,var(--panel) 50%,transparent)}
+table.list tr:last-child td{border-bottom:0}
+table.list td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok-mark{color:var(--ok);font-weight:700}
+.warn-mark{color:var(--warn);font-weight:700}
+.bad-mark{color:var(--bad);font-weight:700}
+/* Comments */
+.thread{background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.cmt{display:flex;gap:10px}
+.cmt+.cmt{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.cmt .who{font-weight:650;font-size:13px}
+.cmt .when{color:var(--faint);font-size:12px;margin-left:6px;font-weight:400}
+.cmt .msg{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt .reacts{margin-top:4px;font-size:12px;color:var(--muted)}
+.resolved{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ok);background:var(--ok-soft);padding:2px 6px;border-radius:4px;margin-left:8px}
+.on-screen{font-size:12px;color:var(--muted);margin-bottom:8px}
+.on-screen a{color:var(--accent-strong);text-decoration:none;cursor:pointer}
+/* Versions */
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ver{position:relative;padding:8px 0 14px}
+.ver:before{content:"";position:absolute;left:-21px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--line-strong);border:2px solid var(--bg)}
+.ver.named:before{background:var(--accent);width:12px;height:12px;left:-22px;top:12px}
+.ver .t{font-weight:650}
+.ver .d{color:var(--muted);font-size:13px;white-space:pre-wrap}
+.ver .m{color:var(--faint);font-size:12px}
+.more{display:block;margin:14px auto 0;border:1px solid var(--line-strong);background:var(--bg-elev);border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:13px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px;font-weight:600}
+.hl{background:var(--accent-soft);color:var(--accent-ink);border-radius:3px;padding:0 1px}
+.snippet{font-size:11.5px;color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.96);display:grid;grid-template-columns:minmax(0,1fr) 320px;color:#f0f0f0}
+.lb[hidden]{display:none}
+.lb .stage{position:relative;display:grid;place-items:center;overflow:auto;padding:56px 70px}
+.lb .stage img{max-width:100%;max-height:calc(100vh - 112px);object-fit:contain;background:var(--checker),#fff;cursor:zoom-in}
+.lb .stage.zoom{place-items:start center}
+.lb .stage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb .nav-btn:hover{background:rgba(255,255,255,.16)}
+.lb .nav-btn svg{width:22px;height:22px}
+.lb .prev{left:14px}.lb .next{right:14px}
+.lb .close{position:absolute;top:14px;left:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:600}
+.lb .counter{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:12px;color:#a8a8a8;font-variant-numeric:tabular-nums}
+.lb aside{background:#1c1c1c;border-left:1px solid #333;padding:22px 20px;overflow:auto}
+.lb aside h2{font-weight:600;font-size:22px;letter-spacing:-.025em;margin:0 0 4px;overflow-wrap:anywhere}
+.lb aside .where{color:#a8a8a8;font-size:13px;margin-bottom:16px}
+.lb aside dl{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:13px;margin:0 0 16px}
+.lb aside dt{color:#808080}
+.lb aside dd{margin:0;overflow-wrap:anywhere}
+.lb aside .text{font-size:12.5px;color:#d6d6d6;background:#252525;border-radius:6px;padding:10px 12px;white-space:pre-wrap;max-height:260px;overflow:auto;margin-bottom:16px}
+.lb aside .actions .btn{background:#2a2a2a;border-color:#444;color:#f0f0f0}
+.lb aside .actions .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb .spinner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;top:60px;left:0;bottom:0;width:280px;z-index:20;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  .menu-btn{display:block}
+  .brand{min-width:0}.brand span{display:none}
+  .file-hero{grid-template-columns:1fr}
+  .wrap{padding:20px 16px 60px}
+  .lb{grid-template-columns:1fr}
+  .lb aside{display:none}
+  .top .pill{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <button class="menu-btn" data-action="menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0a3cff"/><circle cx="50" cy="50" r="30" fill="#fff"/><path d="M43.5 36v28M56.5 36v28M36 43.5h28M36 56.5h28" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><b id="archiveTitle">Figma Archive</b><span id="archiveSub">Preserved with Bigma</span></div>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search files, screens and the words inside them" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+    <div class="spacer"></div>
+    <span id="verifyPill"></span>
+  </header>
+  <aside class="side" id="side"></aside>
+  <main id="main"><div class="wrap"><div class="empty"><b>Opening your archive…</b></div></div></main>
+</div>
+
+<div class="lb" id="lb" hidden>
+  <div class="stage" id="lbStage">
+    <button class="close" data-action="lb-close">Close</button>
+    <div class="counter" id="lbCounter"></div>
+    <img id="lbImg" alt="">
+    <button class="nav-btn prev" data-action="lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="nav-btn next" data-action="lb-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <aside id="lbInfo"></aside>
+</div>
+
+<noscript><p style="padding:40px;font:16px system-ui">This archive browser needs JavaScript. Your files are all in the folders next to this page — open them in Finder or Explorer.</p></noscript>
+<script src="_browser/data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.BIGMA;
+  var main = document.getElementById("main");
+  if (!A) {
+    main.innerHTML = '<div class="wrap"><div class="empty"><b>The archive index is missing.</b>The file <code>_browser/data.js</code> next to this page couldn\'t be loaded. All your files are still in the folders beside this page.</div></div>';
+    return;
+  }
+
+  // ---------- helpers ----------
+  var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
+  function href(p) { return p ? String(p).split("/").map(encodeURIComponent).join("/") : ""; }
+  function plural(n, one, many) { return (n || 0).toLocaleString() + " " + ((n === 1) ? one : (many || one + "s")); }
+  function fmtDate(iso) { if (!iso) return "—"; var d = new Date(iso); if (isNaN(d)) return esc(iso); return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  function fmtDateTime(iso) { if (!iso) return "—"; var d = new Date(iso); if (isNaN(d)) return esc(iso); return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function ago(iso) {
+    if (!iso) return ""; var d = new Date(iso); if (isNaN(d)) return "";
+    var s = (Date.now() - d.getTime()) / 1000, y = s / 31557600, m = s / 2629800, dd = s / 86400;
+    if (y >= 1) return Math.floor(y) + (Math.floor(y) === 1 ? " year ago" : " years ago");
+    if (m >= 1) return Math.floor(m) + (Math.floor(m) === 1 ? " month ago" : " months ago");
+    if (dd >= 1) return Math.floor(dd) + (Math.floor(dd) === 1 ? " day ago" : " days ago");
+    return "today";
+  }
+  function bytes(n) { n = n || 0; if (n < 1000) return n + " bytes"; var u = ["KB", "MB", "GB", "TB"], i = -1; do { n /= 1000; i++; } while (n >= 1000 && i < u.length - 1); return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + " " + u[i]; }
+  function hueOf(s) { var h = 0; s = String(s || ""); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 360; }
+  function initials(s) { s = String(s || "?").trim(); var p = s.split(/[\s._-]+/).filter(Boolean); return ((p[0] || "?")[0] + ((p[1] || "")[0] || "")).toUpperCase(); }
+  function nodeLink(f, id) { if (!f.url) return ""; var base = f.url.split("?")[0]; return base + "?node-id=" + encodeURIComponent(String(id).replace(/:/g, "-")); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("bigma:" + k); localStorage.setItem("bigma:" + k, v); } catch (e) { return null; } }
+
+  var ICON = {
+    design: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9h16M9 9v11"/></svg>',
+    figjam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5"/></svg>',
+    slides: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 17v3M8 20h8"/></svg>',
+    sites: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg>',
+    make: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg>',
+    buzz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
+    team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.5" cy="8.5" r="2.6"/><path d="M15.5 13.6c2.5-.1 4.4 1.4 5 4.4"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+    photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9.5" r="1.5"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.9 7 9.5 4.1-1.6 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10" stroke-linecap="round"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.3" stroke-linecap="round"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>',
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></svg>',
+    section: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M3.5 6V4.5h7V6"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M9 13h6M9 16.5h4"/></svg>'
+  };
+  function productKey(t) { t = (t || "figma").toLowerCase(); if (t === "figma" || t === "design") return "design"; if (t === "figjam") return "figjam"; if (t === "slides") return "slides"; if (t === "sites") return "sites"; if (t === "make") return "make"; if (t === "buzz") return "buzz"; return "design"; }
+  var PRODUCT = { design: "Design", figjam: "FigJam", slides: "Slides", sites: "Sites", make: "Make", buzz: "Buzz" };
+
+  // ---------- index ----------
+  var files = A.files || [];
+  var byKey = {};
+  var allScreens = [];
+  files.forEach(function (f) {
+    byKey[f.key] = f;
+    f._product = productKey(f.editorType);
+    f._year = f.lastModified ? String(new Date(f.lastModified).getFullYear()) : "Unknown";
+    f._search = [f.name, f.folderPath, f.teamName, PRODUCT[f._product]].join(" ").toLowerCase();
+    f._screens = [];
+    (f.pages || []).forEach(function (p) {
+      (p.screens || []).forEach(function (s) {
+        s._file = f; s._page = p;
+        s._search = [s.name, s.section, p.name].join(" ").toLowerCase();
+        s._text = (s.text || "").toLowerCase();
+        f._screens.push(s); allScreens.push(s);
+      });
+    });
+  });
+  var teams = A.teams || [];
+  // Folders (formerly "projects") can nest: sort by path so parents precede children.
+  var folders = (A.folders || []).slice().sort(function (a, b) { return String(a.path).localeCompare(String(b.path)); });
+  var folderById = {}, childFolders = {};
+  folders.forEach(function (fo) { folderById[fo.id] = fo; (childFolders[fo.parentId || ""] = childFolders[fo.parentId || ""] || []).push(fo); });
+  var directFiles = {};
+  files.forEach(function (f) { if (f.folderId) (directFiles[f.folderId] = directFiles[f.folderId] || []).push(f); });
+  var belowCount = {};
+  function countBelow(fo) {
+    if (belowCount[fo.id] != null) return belowCount[fo.id];
+    var n = (directFiles[fo.id] || []).length;
+    (childFolders[fo.id] || []).forEach(function (c) { n += countBelow(c); });
+    return (belowCount[fo.id] = n);
+  }
+  function folderAndBelow(fo) {
+    var out = [fo];
+    (childFolders[fo.id] || []).forEach(function (c) { out = out.concat(folderAndBelow(c)); });
+    return out;
+  }
+  function teamFolders(teamId) { return folders.filter(function (fo) { return fo.teamId === teamId && countBelow(fo) > 0; }); }
+  function folderBlock(fo, list, relativeTo) {
+    var pf = list.filter(function (f) { return f.folderId === fo.id; });
+    if (!pf.length) return "";
+    var label = fo.path || fo.name;
+    if (relativeTo && label.indexOf(relativeTo + " / ") === 0) label = label.slice(relativeTo.length + 3);
+    return '<div class="proj-block"><a class="proj-title" href="#/folder/' + encodeURIComponent(fo.id) + '"><span class="ico">' + ICON.folder + "</span>" + esc(label) + " <span>" + pf.length + '</span></a><div class="cards">' + pf.map(fileCard).join("") + "</div></div>";
+  }
+
+  var filters = { product: null, year: null, status: null };
+  try { var saved = JSON.parse(store("filters") || "null"); if (saved) filters = Object.assign(filters, saved); } catch (e) {}
+  function passes(f) {
+    if (filters.product && f._product !== filters.product) return false;
+    if (filters.year && f._year !== filters.year) return false;
+    if (filters.status && (f.status || "complete") !== filters.status) return false;
+    return true;
+  }
+
+  // ---------- header ----------
+  var arch = A.archive || {};
+  document.getElementById("archiveTitle").textContent = arch.title || "Figma Archive";
+  document.getElementById("archiveSub").textContent = arch.lastArchivedAt ? "Archived " + fmtDate(arch.lastArchivedAt) : "Preserved with Bigma";
+  document.title = (arch.title || "Figma Archive");
+  (function () {
+    var el = document.getElementById("verifyPill");
+    var v = arch.verification || {};
+    if (v.status === "verified") el.innerHTML = '<a href="#/report" class="pill ok" style="text-decoration:none">' + ICON.shield + "Verified " + fmtDate(v.at) + "</a>";
+    else if (v.status === "problems") el.innerHTML = '<a href="#/report" class="pill warn" style="text-decoration:none">' + ICON.alert + plural(v.problems, "problem") + " found</a>";
+    else el.innerHTML = '<a href="#/report" class="pill neutral" style="text-decoration:none">' + ICON.info + "Not verified yet</a>";
+  })();
+
+  // ---------- sidebar ----------
+  function renderSide(route) {
+    var h = '<nav class="nav">';
+    var issueCount = files.filter(function (f) { return f.status === "partial" || f.status === "failed"; }).length;
+    h += navLink("#/", ICON.grid, "All files", files.length, route.name === "home");
+    h += navLink("#/screens", ICON.photos, "All screens", allScreens.length, route.name === "screens");
+    h += navLink("#/report", ICON.shield, "What’s preserved", issueCount ? issueCount + " ⚠" : "", route.name === "report");
+    h += "</nav>";
+    if (teams.length || folders.length) {
+      h += '<h4>Teams</h4><nav class="nav">';
+      teams.forEach(function (t) {
+        var n = files.filter(function (f) { return f.teamId === t.id; }).length;
+        if (!n) return;
+        h += navLink("#/team/" + encodeURIComponent(t.id), ICON.team, esc(t.name), n, route.name === "team" && route.id === t.id, "team");
+        teamFolders(t.id).forEach(function (fo) {
+          h += navLink("#/folder/" + encodeURIComponent(fo.id), "", esc(fo.name), countBelow(fo), route.name === "folder" && route.id === fo.id, "proj", fo.depth);
+        });
+      });
+      folders.filter(function (fo) { return !fo.teamId && !fo.parentId && countBelow(fo) > 0; }).forEach(function (fo) {
+        folderAndBelow(fo).filter(function (x) { return countBelow(x) > 0; }).forEach(function (x) {
+          h += navLink("#/folder/" + encodeURIComponent(x.id), x === fo ? ICON.folder : "", esc(x.name), countBelow(x), route.name === "folder" && route.id === x.id, x === fo ? "team" : "proj", x === fo ? 0 : x.depth);
+        });
+      });
+      var loose = files.filter(function (f) { return !f.teamId; });
+      if (loose.length) h += navLink("#/team/_other", ICON.file, "Drafts & other files", loose.length, route.name === "team" && route.id === "_other", "team");
+      h += "</nav>";
+    }
+    var prodCounts = {}, yearCounts = {}, statusCounts = {};
+    files.forEach(function (f) { prodCounts[f._product] = (prodCounts[f._product] || 0) + 1; yearCounts[f._year] = (yearCounts[f._year] || 0) + 1; var st = f.status || "complete"; statusCounts[st] = (statusCounts[st] || 0) + 1; });
+    h += "<h4>Type</h4><div class=\"chips\">" + Object.keys(prodCounts).sort().map(function (k) { return chip("product", k, PRODUCT[k] || k, prodCounts[k]); }).join("") + "</div>";
+    h += "<h4>Last edited</h4><div class=\"chips\">" + Object.keys(yearCounts).sort().reverse().map(function (k) { return chip("year", k, k, yearCounts[k]); }).join("") + "</div>";
+    if (Object.keys(statusCounts).length > 1) {
+      var SL = { complete: "Complete", partial: "Partial", failed: "Not archived", removed: "Removed from Figma" };
+      h += "<h4>Status</h4><div class=\"chips\">" + Object.keys(statusCounts).map(function (k) { return chip("status", k, SL[k] || k, statusCounts[k]); }).join("") + "</div>";
+    }
+    document.getElementById("side").innerHTML = h;
+  }
+  function navLink(to, icon, label, count, active, cls, depth) {
+    var indent = depth ? ' style="padding-left:' + (18 + depth * 14) + 'px"' : "";
+    return '<a href="' + to + '" class="' + (active ? "active " : "") + (cls || "") + '"' + indent + ">" + (icon ? '<span class="ico">' + icon + "</span>" : "") + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + label + '</span><span class="count">' + (count === "" ? "" : count) + "</span></a>";
+  }
+  function chip(kind, value, label, count) {
+    return '<button class="chip' + (filters[kind] === value ? " on" : "") + '" data-action="filter" data-kind="' + kind + '" data-value="' + esc(value) + '">' + esc(label) + "<small>" + count + "</small></button>";
+  }
+
+  // ---------- pieces ----------
+  function fileCard(f) {
+    var cover = f.cover ? '<img loading="lazy" src="' + href(f.cover) + '" alt="">' : '<span class="glyph">' + ICON[f._product] + "</span>";
+    var st = f.status && f.status !== "complete" ? '<span class="status-dot ' + esc(f.status) + '">' + ({ partial: "Partial", failed: "Not archived", removed: "Removed from Figma" }[f.status] || esc(f.status)) + "</span>" : "";
+    var bits = [];
+    if (f.counts && f.counts.screens) bits.push(plural(f.counts.screens, "screen"));
+    else if (f.counts && f.counts.pages) bits.push(plural(f.counts.pages, "page"));
+    if (f.lastModified) bits.push("Edited " + fmtDate(f.lastModified));
+    return '<a class="card" href="#/file/' + encodeURIComponent(f.key) + '"><div class="cover">' + cover + '<span class="badge">' + ICON[f._product] + (PRODUCT[f._product] || "Design") + "</span>" + st + '</div><div class="body"><div class="title" title="' + esc(f.name) + '">' + esc(f.name) + '</div><div class="meta">' + esc(bits.join(" · ")) + "</div></div></a>";
+  }
+  function screenTile(s, showWhere, q) {
+    var img = s.thumb ? '<img loading="lazy" src="' + href(s.thumb) + '" alt="">' : (s.svg ? '<img loading="lazy" src="' + href(s.svg) + '" alt="">' : '<div class="missing">No picture was saved</div>');
+    var where = showWhere ? '<div class="where">' + esc(s._file.name) + " · " + esc(s._page.name) + "</div>" : (s.section ? '<div class="where">' + esc(s.section) + "</div>" : "");
+    var snip = "";
+    if (q && s._text && s._text.indexOf(q[0]) >= 0) snip = '<div class="snippet">' + highlight(snippet(s.text, q[0]), q) + "</div>";
+    return '<button class="tile" data-action="open-screen" data-key="' + esc(s._file.key) + '" data-id="' + esc(s.id) + '"><div class="frame' + (s.transparent ? " checker" : "") + '">' + img + '</div><div class="name" title="' + esc(s.name) + '">' + esc(s.name) + "</div>" + where + snip + "</button>";
+  }
+  function snippet(text, term) {
+    var i = text.toLowerCase().indexOf(term); if (i < 0) return text.slice(0, 120);
+    var start = Math.max(0, i - 40); return (start ? "…" : "") + text.slice(start, i + term.length + 80);
+  }
+  function highlight(text, terms) {
+    var out = esc(text);
+    terms.forEach(function (t) { if (!t) return; var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); out = out.replace(re, '<mark class="hl">$1</mark>'); });
+    return out;
+  }
+
+  // ---------- views ----------
+  function viewHome() {
+    var shown = files.filter(passes);
+    var t = arch.totals || {};
+    var h = '<div class="wrap"><div class="hero"><div><h1>' + esc(arch.title || "Figma Archive") + "</h1><p>" +
+      plural(files.length, "file") + " from " + plural(teams.length, "team") + (arch.lastArchivedAt ? " · last updated " + fmtDate(arch.lastArchivedAt) : "") +
+      '</p></div><div class="stats">' +
+      stat(t.screens, "screens saved") + stat(t.images, "original images") + stat(t.comments, "comments") + stat(bytes(t.bytes), "on disk", true) + "</div></div>";
+    if (!shown.length) h += '<div class="empty"><b>No files match these filters.</b>Clear a filter in the sidebar to see more.</div>';
+    teams.forEach(function (tm) {
+      var tf = shown.filter(function (f) { return f.teamId === tm.id; });
+      if (!tf.length) return;
+      h += '<section class="group"><div class="group-head"><h2>' + esc(tm.name) + '</h2><span class="sub">' + plural(tf.length, "file") + '</span><a href="#/team/' + encodeURIComponent(tm.id) + '">Open team →</a></div>';
+      teamFolders(tm.id).forEach(function (fo) { h += folderBlock(fo, tf); });
+      h += "</section>";
+    });
+    var loose = folders.filter(function (fo) { return !fo.teamId; });
+    var looseFiles = shown.filter(function (f) { return !f.teamId && f.folderId; });
+    if (looseFiles.length) {
+      h += '<section class="group"><div class="group-head"><h2>Other folders</h2><span class="sub">' + plural(looseFiles.length, "file") + "</span></div>";
+      loose.forEach(function (fo) { h += folderBlock(fo, looseFiles); });
+      h += "</section>";
+    }
+    var other = shown.filter(function (f) { return !f.teamId && !f.folderId; });
+    if (other.length) h += '<section class="group"><div class="group-head"><h2>Drafts &amp; other files</h2><span class="sub">' + plural(other.length, "file") + '</span><a href="#/team/_other">Open →</a></div><div class="cards">' + other.map(fileCard).join("") + "</div></section>";
+    return h + "</div>";
+  }
+  function stat(v, label, raw) { return '<div class="stat"><b>' + (raw ? esc(v) : (v || 0).toLocaleString()) + "</b><span>" + label + "</span></div>"; }
+
+  function viewTeam(id) {
+    var tm = teams.find(function (t) { return t.id === id; });
+    var tf = files.filter(passes).filter(function (f) { return id === "_other" ? !f.teamId && !f.folderId : f.teamId === id; });
+    var title = tm ? tm.name : "Drafts & other files";
+    var h = '<div class="wrap"><div class="crumbs"><a href="#/">All files</a> ›</div><div class="hero"><div><h1>' + esc(title) + "</h1><p>" + plural(tf.length, "file") + (tm && tm.folder ? ' · <a href="' + href(tm.folder) + '/">Open folder</a>' : "") + "</p></div></div>";
+    if (id === "_other") return h + '<div class="cards">' + tf.map(fileCard).join("") + "</div></div>";
+    teamFolders(id).forEach(function (fo) { h += folderBlock(fo, tf); });
+    return h + "</div>";
+  }
+
+  function folderCrumbs(fo) {
+    var chain = [], cur = fo && folderById[fo.parentId];
+    while (cur) { chain.unshift(cur); cur = folderById[cur.parentId]; }
+    var tm = fo && teams.find(function (t) { return t.id === fo.teamId; });
+    return '<div class="crumbs"><a href="#/">All files</a> › ' + (tm ? '<a href="#/team/' + encodeURIComponent(tm.id) + '">' + esc(tm.name) + "</a> › " : "") +
+      chain.map(function (c) { return '<a href="#/folder/' + encodeURIComponent(c.id) + '">' + esc(c.name) + "</a> › "; }).join("") + "</div>";
+  }
+
+  function viewFolder(id) {
+    var fo = folderById[id];
+    if (!fo) return '<div class="wrap"><div class="empty"><b>That folder isn’t in this archive.</b><a href="#/">Back to all files</a></div></div>';
+    var shown = files.filter(passes);
+    var h = '<div class="wrap">' + folderCrumbs(fo) + '<div class="hero"><div><h1>' + esc(fo.name) + "</h1><p>" + plural(countBelow(fo), "file") + (fo.folder ? ' · <a href="' + href(fo.folder) + '/">Open folder</a>' : "") + "</p></div></div>";
+    var direct = shown.filter(function (f) { return f.folderId === fo.id; });
+    if (direct.length) h += '<div class="cards">' + direct.map(fileCard).join("") + "</div>";
+    folderAndBelow(fo).slice(1).forEach(function (sub) { h += folderBlock(sub, shown, fo.path); });
+    if (!countBelow(fo)) h += '<div class="empty"><b>No files here.</b></div>';
+    return h + "</div>";
+  }
+
+  var SCREEN_PAGE = 240;
+  var screenLimit = SCREEN_PAGE;
+  function viewScreens() {
+    var list = allScreens.filter(function (s) { return passes(s._file); });
+    var h = '<div class="wrap"><div class="hero"><div><h1>All screens</h1><p>' + plural(list.length, "screen") + " across " + plural(files.length, "file") + "</p></div></div>";
+    if (!list.length) return h + '<div class="empty"><b>No screens yet.</b>Screens appear here once their pictures are archived.</div></div>';
+    // Group by file, newest edits first — like a photo library by date.
+    var groups = {}, order = [];
+    list.slice().sort(function (a, b) { return String(b._file.lastModified || "").localeCompare(String(a._file.lastModified || "")); }).forEach(function (s) {
+      if (!groups[s._file.key]) { groups[s._file.key] = []; order.push(s._file.key); } groups[s._file.key].push(s);
+    });
+    var shown = 0;
+    currentList = [];
+    for (var i = 0; i < order.length && shown < screenLimit; i++) {
+      var f = byKey[order[i]], g = groups[order[i]].slice(0, screenLimit - shown);
+      shown += g.length; currentList = currentList.concat(g);
+      h += '<section class="group"><div class="group-head"><h3>' + esc(f.name) + '</h3><span class="sub">' + esc([f.teamName, f.folderPath].filter(Boolean).join(" / ")) + (f.lastModified ? " · " + fmtDate(f.lastModified) : "") + '</span><a href="#/file/' + encodeURIComponent(f.key) + '">Open file →</a></div><div class="tiles">' + g.map(function (s) { return screenTile(s, false); }).join("") + "</div></section>";
+    }
+    if (shown < list.length) h += '<button class="more" data-action="more-screens">Show more (' + (list.length - shown).toLocaleString() + " left)</button>";
+    return h + "</div>";
+  }
+
+  function viewSearch(qs) {
+    var q = qs.toLowerCase().split(/\s+/).filter(Boolean);
+    var h = '<div class="wrap"><div class="hero"><div><h1>“' + esc(qs) + '”</h1>';
+    if (!q.length) return h + "</div></div></div>";
+    function match(hay) { return q.every(function (t) { return hay.indexOf(t) >= 0; }); }
+    var fm = files.filter(passes).filter(function (f) { return match(f._search); });
+    var sm = allScreens.filter(function (s) { return passes(s._file) && match(s._search + " " + s._text + " " + s._file._search); });
+    // Name matches before text-only matches.
+    sm.sort(function (a, b) { return (match(b._search) ? 1 : 0) - (match(a._search) ? 1 : 0); });
+    h += "<p>" + plural(fm.length, "file") + " and " + plural(sm.length, "screen") + "</p></div></div>";
+    if (fm.length) h += '<section class="group"><div class="group-head"><h3>Files</h3></div><div class="cards">' + fm.slice(0, 60).map(fileCard).join("") + "</div></section>";
+    currentList = sm.slice(0, 600);
+    if (sm.length) h += '<section class="group"><div class="group-head"><h3>Screens</h3><span class="sub">matching names and the text inside designs</span></div><div class="tiles">' + currentList.map(function (s) { return screenTile(s, true, q); }).join("") + "</div>" + (sm.length > 600 ? '<p class="sub" style="color:var(--muted)">Showing the first 600. Add another word to narrow it down.</p>' : "") + "</section>";
+    if (!fm.length && !sm.length) h += '<div class="empty"><b>Nothing found.</b>Search looks at file, page and screen names, and at the text inside each screen.</div>';
+    return h + "</div>";
+  }
+
+  function viewFile(key, tab) {
+    var f = byKey[key];
+    if (!f) return '<div class="wrap"><div class="empty"><b>That file isn’t in this archive.</b><a href="#/">Back to all files</a></div></div>';
+    tab = tab || "pages";
+    var c = f.counts || {};
+    var crumbs = f.folderId && folderById[f.folderId]
+      ? folderCrumbs(folderById[f.folderId]).replace(/<\/div>$/, '<a href="#/folder/' + encodeURIComponent(f.folderId) + '">' + esc(folderById[f.folderId].name) + "</a> ›</div>")
+      : '<div class="crumbs"><a href="#/">All files</a> › ' + (f.teamId ? '<a href="#/team/' + encodeURIComponent(f.teamId) + '">' + esc(f.teamName) + "</a> ›" : '<a href="#/team/_other">Drafts &amp; other files</a> ›') + "</div>";
+    var facts = [];
+    facts.push('<span><b>' + esc(PRODUCT[f._product] || "Design") + "</b> file</span>");
+    if (f.lastModified) facts.push("<span>Last edited <b>" + fmtDate(f.lastModified) + "</b> (" + ago(f.lastModified) + ")</span>");
+    if (f.creator) facts.push("<span>Created by <b>" + esc(f.creator) + "</b></span>");
+    if (f.archivedAt) facts.push("<span>Archived <b>" + fmtDate(f.archivedAt) + "</b></span>");
+    var h = '<div class="wrap">' + crumbs + '<div class="file-hero"><div><h1>' + esc(f.name) + '</h1><div class="facts">' + facts.join("") + '</div><div class="actions">';
+    if (f.url) h += '<a class="btn primary" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + ICON.external + "Open in Figma</a>";
+    if (f.folder) h += '<a class="btn" href="' + href(f.folder) + '/">' + ICON.folder + "Open folder</a>";
+    if (f.files && f.files.document) h += '<a class="btn" href="' + href(f.files.document) + '">' + ICON.file + "document.json</a>";
+    h += "</div>";
+    if (f.status === "failed") h += '<div class="notice bad">' + ICON.alert + "<div><b>This file couldn’t be archived.</b> " + esc((f.issues && f.issues[0] && f.issues[0].detail) || "") + "</div></div>";
+    else if (f.status === "partial") h += '<div class="notice warn">' + ICON.alert + "<div><b>Partially archived.</b> The design data is saved, but some parts are missing:<ul>" + (f.issues || []).filter(function (i) { return i.severity !== "info"; }).slice(0, 6).map(function (i) { return "<li>" + esc(i.title) + "</li>"; }).join("") + "</ul></div></div>";
+    if (f.removedFromFigma) h += '<div class="notice info">' + ICON.info + "<div><b>No longer in Figma.</b> This file wasn’t found during the last scan, so the archived copy from " + fmtDate(f.archivedAt) + " is kept as is.</div></div>";
+    if (f.native && f.native.status !== "saved") h += '<div class="notice info">' + ICON.box + "<div><b>Native Figma file: manual backup required.</b> Figma doesn’t let apps download ." + esc(f.native.ext || "fig") + " files. To keep an editable copy, open the file in Figma and choose <i>File → Save local copy…</i>, then put it in this file’s folder.</div></div>";
+    else if (f.native && f.native.status === "saved") h += '<div class="notice ok">' + ICON.shield + '<div><b>Native Figma file saved.</b> <a href="' + href(f.native.path) + '">' + esc(f.native.path.split("/").pop()) + "</a> can be re-imported into Figma.</div></div>";
+    h += '</div><div class="cover-lg">' + (f.cover ? '<img src="' + href(f.cover) + '" alt="">' : "") + "</div></div>";
+
+    var tabs = [["pages", "Pages", c.screens], ["comments", "Comments", c.comments], ["versions", "Versions", c.versions]];
+    if (c.branches) tabs.push(["branches", "Branches", c.branches]);
+    if (c.components) tabs.push(["components", "Components", c.components]);
+    if (c.images) tabs.push(["images", "Images", c.images]);
+    tabs.push(["details", "Details", null]);
+    h += '<div class="tabs">' + tabs.map(function (t) { return '<a class="' + (t[0] === tab ? "on" : "") + '" href="#/file/' + encodeURIComponent(key) + "/" + t[0] + '">' + t[1] + (t[2] != null ? "<small>" + (t[2] || 0).toLocaleString() + "</small>" : "") + "</a>"; }).join("") + "</div>";
+    h += '<div id="tabBody">';
+    if (tab === "pages") h += viewPages(f);
+    else h += '<div class="empty">Loading…</div>';
+    h += "</div></div>";
+    return h;
+  }
+
+  var pageMode = store("pageMode") || "grid";
+  function viewPages(f) {
+    currentList = f._screens.slice();
+    if (!f.pages || !f.pages.length) return '<div class="empty"><b>No pages were archived for this file.</b>' + (f.status === "failed" ? "See the note above for why." : "") + "</div>";
+    var h = "";
+    f.pages.forEach(function (p) {
+      var n = (p.screens || []).length;
+      h += '<section class="page" id="page-' + esc(p.id) + '"><div class="page-head"><h3>' + esc(p.name) + '</h3><span class="sub">' + (n ? plural(n, "screen") : "") + "</span><div class=\"links\">";
+      if (n > 1) h += '<div class="seg"><button data-action="page-mode" data-mode="grid" class="' + (pageMode === "grid" ? "on" : "") + '">Grid</button><button data-action="page-mode" data-mode="canvas" class="' + (pageMode === "canvas" ? "on" : "") + '">Canvas</button></div>';
+      if (p.pdf) h += '<a class="btn" href="' + href(p.pdf) + '">' + ICON.pdf + "PDF</a>";
+      if (p.preview) h += '<a class="btn" href="' + href(p.preview) + '">' + ICON.photos + "Preview</a>";
+      h += "</div></div>";
+      if (!n) {
+        if (p.previewThumb || p.preview) h += '<div class="page-preview" data-action="open-page-preview" data-src="' + esc(p.preview || p.previewThumb) + '"><img loading="lazy" src="' + href(p.previewThumb || p.preview) + '" alt=""></div>';
+        else h += '<div class="notice info">' + ICON.info + "<div>" + (p.note ? esc(p.note) : "This page has no screens to show. Its full content is in document.json.") + "</div></div>";
+      } else if (pageMode === "canvas" && n > 1) {
+        h += canvasMap(p);
+      } else {
+        var lastSec = null;
+        var buf = "";
+        (p.screens || []).forEach(function (s) {
+          var sec = s.section || "";
+          if (sec !== lastSec) {
+            if (buf) h += '<div class="tiles">' + buf + "</div>";
+            buf = "";
+            if (sec) h += '<div class="section-label">' + ICON.section + esc(sec) + "</div>";
+            lastSec = sec;
+          }
+          buf += screenTile(s, false);
+        });
+        if (buf) h += '<div class="tiles">' + buf + "</div>";
+      }
+      h += "</section>";
+    });
+    return h;
+  }
+
+  function canvasMap(p) {
+    var ss = p.screens || [];
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    ss.forEach(function (s) { minX = Math.min(minX, s.x); minY = Math.min(minY, s.y); maxX = Math.max(maxX, s.x + s.w); maxY = Math.max(maxY, s.y + s.h); });
+    var pad = Math.max(maxX - minX, maxY - minY) * 0.03 + 20;
+    minX -= pad; minY -= pad; maxX += pad; maxY += pad;
+    var width = Math.min(main.clientWidth - 64, 1296);
+    var scale = width / (maxX - minX);
+    var height = (maxY - minY) * scale;
+    if (height > 640) { scale = 640 / (maxY - minY); height = 640; }
+    var w = (maxX - minX) * scale;
+    var h = '<div class="canvas" style="height:' + Math.round(height) + "px;width:" + Math.round(w) + "px;background:" + esc(p.bg || "var(--panel)") + '">';
+    ss.forEach(function (s) {
+      h += '<button class="cm" title="' + esc(s.name) + '" data-action="open-screen" data-key="' + esc(s._file.key) + '" data-id="' + esc(s.id) + '" style="left:' + ((s.x - minX) * scale).toFixed(1) + "px;top:" + ((s.y - minY) * scale).toFixed(1) + "px;width:" + Math.max(2, s.w * scale).toFixed(1) + "px;height:" + Math.max(2, s.h * scale).toFixed(1) + 'px">' + (s.thumb ? '<img loading="lazy" src="' + href(s.thumb) + '" alt="">' : "") + "</button>";
+    });
+    return h + "</div>";
+  }
+
+  // Per-file details live in their own small scripts so the main index stays fast.
+  var details = {}, waiting = {};
+  window.BIGMA_DETAIL = function (key, data) { details[key] = data; (waiting[key] || []).forEach(function (cb) { cb(data); }); delete waiting[key]; };
+  function loadDetail(key, cb) {
+    if (details[key]) return cb(details[key]);
+    var f = byKey[key];
+    if (!f || !f.detail) return cb(null);
+    (waiting[key] = waiting[key] || []).push(cb);
+    if (waiting[key].length > 1) return;
+    var s = document.createElement("script");
+    s.src = href(f.detail);
+    s.onerror = function () { window.BIGMA_DETAIL(key, null); };
+    document.head.appendChild(s);
+  }
+
+  function renderTab(f, tab) {
+    var body = document.getElementById("tabBody");
+    if (!body || tab === "pages") return;
+    loadDetail(f.key, function (d) {
+      if (!document.getElementById("tabBody") || current.key !== f.key || current.tab !== tab) return;
+      d = d || {};
+      var h = "";
+      if (tab === "comments") h = viewComments(f, d.comments || []);
+      else if (tab === "versions") h = viewVersions(f, d.versions || []);
+      else if (tab === "branches") h = viewBranches(f, d.branches || []);
+      else if (tab === "components") h = viewComponents(f, d.components || []);
+      else if (tab === "images") h = viewImages(f, d.images || []);
+      else if (tab === "details") h = viewDetails(f, d);
+      document.getElementById("tabBody").innerHTML = h;
+    });
+  }
+
+  // Figma reports reactions as shortcodes.
+  var EMOJI = { ":+1:": "👍", ":thumbsup:": "👍", ":-1:": "👎", ":heart:": "❤️", ":tada:": "🎉", ":fire:": "🔥", ":eyes:": "👀", ":joy:": "😂", ":smile:": "😄", ":clap:": "👏", ":rocket:": "🚀", ":100:": "💯", ":pray:": "🙏", ":thinking_face:": "🤔", ":white_check_mark:": "✅", ":raised_hands:": "🙌", ":star:": "⭐", ":sparkles:": "✨", ":ok_hand:": "👌", ":heart_eyes:": "😍" };
+  function emo(s) { return EMOJI[s] || s; }
+  function avatar(name) { return '<span class="avatar" style="background:hsl(' + hueOf(name) + ',45%,48%)">' + esc(initials(name)) + "</span>"; }
+  function viewComments(f, comments) {
+    if (!comments.length) return '<div class="empty"><b>No comments.</b>' + (f.commentsNote ? esc(f.commentsNote) : "Nobody left comments on this file, or Figma didn’t return any.") + "</div>";
+    var roots = comments.filter(function (c) { return !c.parentId; });
+    var replies = {};
+    comments.forEach(function (c) { if (c.parentId) (replies[c.parentId] = replies[c.parentId] || []).push(c); });
+    var screensById = {}; f._screens.forEach(function (s) { screensById[s.id] = s; });
+    roots.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    var h = '<p style="color:var(--muted);margin-top:0">' + plural(comments.length, "comment") + " in " + plural(roots.length, "thread") + ' · <a href="' + href(f.files && f.files.comments) + '">comments.json</a>' + (f.files && f.files.commentsHtml ? ' · <a href="' + href(f.files.commentsHtml) + '">printable page</a>' : "") + "</p>";
+    roots.forEach(function (c) {
+      var thread = [c].concat((replies[c.id] || []).sort(function (a, b) { return String(a.createdAt).localeCompare(String(b.createdAt)); }));
+      h += '<div class="thread">';
+      if (c.nodeId && screensById[c.nodeId]) h += '<div class="on-screen">On <a data-action="open-screen" data-key="' + esc(f.key) + '" data-id="' + esc(c.nodeId) + '">' + esc(screensById[c.nodeId].name) + "</a></div>";
+      thread.forEach(function (m) {
+        h += '<div class="cmt">' + avatar(m.author) + '<div style="min-width:0"><div class="who">' + esc(m.author || "Someone") + '<span class="when">' + fmtDateTime(m.createdAt) + "</span>" + (m.resolvedAt && m === c ? '<span class="resolved">Resolved</span>' : "") + '</div><div class="msg">' + esc(m.message) + "</div>" + (m.reactions && m.reactions.length ? '<div class="reacts">' + m.reactions.map(function (r) { return esc(emo(r)); }).join(" ") + "</div>" : "") + "</div></div>";
+      });
+      h += "</div>";
+    });
+    return h;
+  }
+
+  function viewVersions(f, versions) {
+    if (!versions.length) return '<div class="empty"><b>No version history.</b>' + (f.versionsNote ? esc(f.versionsNote) : "") + "</div>";
+    var named = versions.filter(function (v) { return v.label; });
+    var h = '<p style="color:var(--muted);margin-top:0">' + plural(versions.length, "version") + " · " + plural(named.length, "named version") + ' · <a href="' + href(f.files && f.files.versions) + '">versions.json</a></p>';
+    h += '<div class="seg" style="margin-bottom:14px"><button class="on" data-action="ver-filter" data-mode="named">Named</button><button data-action="ver-filter" data-mode="all">All</button></div><div class="timeline" id="verList">' + versionRows(f, named.length ? named : versions) + "</div>";
+    return h;
+  }
+  function versionRows(f, list) {
+    return list.map(function (v) {
+      var link = f.url ? f.url.split("?")[0] + "?version-id=" + encodeURIComponent(v.id) : "";
+      return '<div class="ver' + (v.label ? " named" : "") + '"><div class="t">' + esc(v.label || "Autosave") + '</div>' + (v.description ? '<div class="d">' + esc(v.description) + "</div>" : "") + '<div class="m">' + fmtDateTime(v.createdAt) + (v.user ? " · " + esc(v.user) : "") + (v.snapshot ? ' · <a href="' + href(v.snapshot) + '">saved snapshot</a>' : "") + (link ? ' · <a href="' + esc(link) + '" target="_blank" rel="noopener">open in Figma</a>' : "") + "</div></div>";
+    }).join("");
+  }
+
+  function viewBranches(f, branches) {
+    if (!branches.length) return '<div class="empty"><b>No branches.</b></div>';
+    return '<div class="cards">' + branches.map(function (b) {
+      return '<a class="card" href="' + href(b.folder) + '/"><div class="cover">' + (b.cover ? '<img loading="lazy" src="' + href(b.cover) + '" alt="">' : '<span class="glyph">' + ICON.design + "</span>") + '</div><div class="body"><div class="title">' + esc(b.name) + '</div><div class="meta">' + (b.lastModified ? "Edited " + fmtDate(b.lastModified) : "") + (b.status && b.status !== "complete" ? " · " + esc(b.status) : "") + "</div></div></a>";
+    }).join("") + "</div>";
+  }
+
+  function viewComponents(f, comps) {
+    if (!comps.length) return '<div class="empty"><b>No components.</b></div>';
+    return '<div class="tiles">' + comps.map(function (c) {
+      return '<a class="tile" href="' + href(c.svg) + '" style="text-decoration:none"><div class="frame checker" style="aspect-ratio:1">' + (c.saved ? '<img loading="lazy" src="' + href(c.svg) + '" alt="" style="max-width:70%;max-height:70%">' : '<div class="missing">Not exported</div>') + '</div><div class="name">' + esc(c.name) + '</div><div class="where">' + esc(c.description || c.page || "") + "</div></a>";
+    }).join("") + "</div>";
+  }
+
+  function viewImages(f, images) {
+    if (!images.length) return '<div class="empty"><b>No image assets.</b></div>';
+    return '<p style="color:var(--muted);margin-top:0">Original image files placed in this design, in the format they were uploaded.</p><div class="tiles">' + images.map(function (im) {
+      return '<a class="tile" href="' + href(im.path) + '" style="text-decoration:none"><div class="frame checker" style="aspect-ratio:1"><img loading="lazy" src="' + href(im.path) + '" alt=""></div><div class="name">' + esc(im.name) + '</div><div class="where">' + esc((im.ext || "").toUpperCase() + " · " + bytes(im.bytes)) + "</div></a>";
+    }).join("") + "</div>";
+  }
+
+  function viewDetails(f, d) {
+    var m = d.metadata || {};
+    var rows = [
+      ["Name", esc(f.name)], ["Figma file key", "<code>" + esc(f.key) + "</code>"],
+      ["Original URL", f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.url) + "</a>" : "—"],
+      ["Team", esc(f.teamName || "—")], ["Folder", esc(f.folderPath || "—")], ["Type", esc(PRODUCT[f._product] || f.editorType || "—")],
+      ["Created by", esc(f.creator || "—")], ["Last edited", fmtDateTime(f.lastModified)], ["Last edited by", esc(m.lastTouchedBy || "—")],
+      ["Figma version", "<code>" + esc(f.version || "—") + "</code>"], ["Link access", esc(m.linkAccess || "—")], ["Your role", esc(m.role || "—")],
+      ["Archived", fmtDateTime(f.archivedAt)], ["Folder", f.folder ? '<a href="' + href(f.folder) + '/">' + esc(f.folder) + "</a>" : "—"], ["Size on disk", bytes(f.bytes)]
+    ];
+    var h = '<div class="kv">' + rows.map(function (r) { return '<div class="k">' + r[0] + "</div><div>" + r[1] + "</div>"; }).join("") + "</div>";
+    if (d.preserved && d.preserved.length) {
+      h += '<h3 style="margin:28px 0 10px">What was preserved</h3><table class="list"><thead><tr><th></th><th>Item</th><th>Where</th><th class="num">Count</th><th class="num">Size</th></tr></thead><tbody>';
+      d.preserved.forEach(function (p) {
+        var mark = p.state === "ok" ? '<span class="ok-mark">✓</span>' : p.state === "partial" ? '<span class="warn-mark">!</span>' : p.state === "missing" ? '<span class="bad-mark">✕</span>' : '<span style="color:var(--faint)">–</span>';
+        h += "<tr><td>" + mark + "</td><td><b>" + esc(p.label) + "</b>" + (p.note ? '<div style="color:var(--muted);font-size:12px">' + esc(p.note) + "</div>" : "") + "</td><td>" + (p.path ? '<a class="mono" href="' + href(p.path) + '">' + esc(p.path) + "</a>" : "") + '</td><td class="num">' + (p.count != null ? p.count.toLocaleString() : "") + '</td><td class="num">' + (p.bytes ? bytes(p.bytes) : "") + "</td></tr>";
+      });
+      h += "</tbody></table>";
+    }
+    if (f.issues && f.issues.length) {
+      h += '<h3 style="margin:28px 0 10px">Notes &amp; problems</h3><table class="list"><tbody>' + f.issues.map(function (i) {
+        return "<tr><td>" + (i.severity === "error" ? '<span class="bad-mark">✕</span>' : i.severity === "warning" ? '<span class="warn-mark">!</span>' : '<span style="color:var(--faint)">i</span>') + "</td><td><b>" + esc(i.title) + '</b><div style="color:var(--muted);font-size:12.5px">' + esc(i.detail) + "</div></td></tr>";
+      }).join("") + "</tbody></table>";
+    }
+    return h;
+  }
+
+  function viewReport() {
+    var v = arch.verification || {};
+    var t = arch.totals || {};
+    var h = '<div class="wrap"><div class="hero"><div><h1>What’s preserved</h1><p>Everything Bigma saved, and anything it couldn’t.</p></div></div>';
+    if (v.status === "verified") h += '<div class="notice ok">' + ICON.shield + "<div><b>Archive verified on " + fmtDateTime(v.at) + ".</b> Every file listed in the manifest was found on disk, non-empty, and matched its recorded checksum.</div></div>";
+    else if (v.status === "problems") h += '<div class="notice warn">' + ICON.alert + "<div><b>Verification found " + plural(v.problems, "problem") + ".</b> Open Bigma and choose “Retry” to repair them.</div></div>";
+    else h += '<div class="notice info">' + ICON.info + "<div><b>This archive hasn’t been verified yet.</b> Bigma verifies automatically at the end of every run.</div></div>";
+    var rows = [
+      ["Files found", t.files], ["Completely archived", t.complete], ["Partially archived", t.partial], ["Not archived", t.failed],
+      ["Design data (document.json)", t.documents], ["Screens (PNG)", t.screens], ["Vector exports (SVG)", t.svgs], ["Page overviews (PDF)", t.pdfs],
+      ["Original images", t.images], ["Comments", t.comments], ["Version history entries", t.versions], ["Branches", t.branches],
+      ["Native Figma files saved by you", (t.nativeSaved || 0) + " of " + (t.files || 0)], ["Total size", bytes(t.bytes)]
+    ];
+    h += '<table class="list"><tbody>' + rows.map(function (r) { return "<tr><td>" + r[0] + '</td><td class="num">' + (typeof r[1] === "number" ? r[1].toLocaleString() : esc(r[1] == null ? "0" : r[1])) + "</td></tr>"; }).join("") + "</tbody></table>";
+
+    var bad = files.filter(function (f) { return f.status === "failed" || f.status === "partial"; });
+    h += '<section class="group"><div class="group-head"><h2>Problems</h2><span class="sub">' + (bad.length ? plural(bad.length, "file") : "none") + "</span></div>";
+    if (!bad.length) h += '<p style="color:var(--muted)">Every discovered file was completely archived.</p>';
+    else h += '<table class="list"><thead><tr><th>File</th><th>What happened</th></tr></thead><tbody>' + bad.map(function (f) {
+      return '<tr><td><a href="#/file/' + encodeURIComponent(f.key) + '"><b>' + esc(f.name) + '</b></a><div style="color:var(--faint);font-size:12px">' + esc([f.teamName, f.folderPath].filter(Boolean).join(" / ")) + "</div></td><td>" + (f.issues || []).filter(function (i) { return i.severity !== "info"; }).map(function (i) { return "<b>" + esc(i.title) + '</b><div style="color:var(--muted);font-size:12.5px;margin-bottom:6px">' + esc(i.detail) + "</div>"; }).join("") + "</td></tr>";
+    }).join("") + "</tbody></table>";
+    h += "</section>";
+
+    h += '<section class="group"><div class="group-head"><h2>Not possible through Figma’s API</h2></div><div class="notice info">' + ICON.info + "<div><ul style=\"margin:0\">" + (arch.limitations || []).map(function (l) { return "<li><b>" + esc(l.title) + "</b> — " + esc(l.detail) + "</li>"; }).join("") + "</ul></div></div></section>";
+
+    var natives = files.filter(function (f) { return f.native; });
+    if (natives.length) {
+      h += '<section class="group"><div class="group-head"><h2>Native Figma files</h2><span class="sub">' + natives.filter(function (f) { return f.native.status === "saved"; }).length + " of " + natives.length + " saved</span></div>";
+      h += '<p style="color:var(--muted);margin-top:-4px">Figma only allows editable .fig copies to be saved by hand. Open each file in Figma, choose <i>File → Save local copy…</i>, then drop the downloads onto Bigma — it files them into the right folders.</p>';
+      h += '<table class="list"><thead><tr><th>File</th><th>Status</th><th></th></tr></thead><tbody>' + natives.map(function (f) {
+        return '<tr><td><a href="#/file/' + encodeURIComponent(f.key) + '">' + esc(f.name) + "</a></td><td>" + (f.native.status === "saved" ? '<span class="ok-mark">✓ Saved</span>' : '<span style="color:var(--muted)">Manual backup required</span>') + "</td><td>" + (f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">Open in Figma</a>' : "") + "</td></tr>";
+      }).join("") + "</tbody></table></section>";
+    }
+    h += '<p style="color:var(--faint);font-size:12px;margin-top:40px">Generated by ' + esc(arch.generator || "Bigma") + " · manifest.json in this folder lists every file with its checksum.</p>";
+    return h + "</div>";
+  }
+
+  // ---------- lightbox ----------
+  var currentList = [];
+  var lb = { list: [], i: 0 };
+  var lbEl = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbStage = document.getElementById("lbStage");
+  function openScreen(key, id) {
+    var list = currentList.some(function (s) { return s._file.key === key && s.id === id; }) ? currentList : (byKey[key] ? byKey[key]._screens : []);
+    var i = list.findIndex(function (s) { return s._file.key === key && s.id === id; });
+    if (i < 0) return;
+    lb.list = list; lb.i = i; lbEl.hidden = false; lbStage.classList.remove("zoom"); showLb();
+  }
+  function showLb() {
+    var s = lb.list[lb.i]; if (!s) return;
+    var f = s._file;
+    lbImg.src = s.thumb ? href(s.thumb) : "";
+    var full = s.png ? href(s.png) : (s.svg ? href(s.svg) : "");
+    if (full) { var pre = new Image(); pre.onload = function () { if (lb.list[lb.i] === s) lbImg.src = full; }; pre.src = full; }
+    lbImg.alt = s.name;
+    document.getElementById("lbCounter").textContent = (lb.i + 1) + " of " + lb.list.length;
+    var info = "<h2>" + esc(s.name) + '</h2><div class="where">' + esc(f.name) + " · " + esc(s._page.name) + (s.section ? " · " + esc(s.section) : "") + "</div><dl>" +
+      "<dt>Size</dt><dd>" + Math.round(s.w) + " × " + Math.round(s.h) + "</dd>" +
+      "<dt>Type</dt><dd>" + esc((s.kind || "").toLowerCase().replace(/_/g, " ")) + "</dd>" +
+      "<dt>File</dt><dd>" + esc([f.teamName, f.folderPath, f.name].filter(Boolean).join(" / ")) + "</dd>" +
+      "<dt>Edited</dt><dd>" + fmtDate(f.lastModified) + "</dd></dl>";
+    if (s.text) info += '<div class="text">' + esc(s.text) + "</div>";
+    info += '<div class="actions">';
+    if (f.url) info += '<a class="btn primary" target="_blank" rel="noopener" href="' + esc(nodeLink(f, s.id)) + '">' + ICON.external + "Open in Figma</a>";
+    if (s.png) info += '<a class="btn" href="' + href(s.png) + '">PNG</a>';
+    if (s.svg) info += '<a class="btn" href="' + href(s.svg) + '">SVG</a>';
+    if (s._page.pdf) info += '<a class="btn" href="' + href(s._page.pdf) + '">Page PDF</a>';
+    info += '<a class="btn" href="#/file/' + encodeURIComponent(f.key) + '" data-action="lb-close">Go to file</a></div>';
+    document.getElementById("lbInfo").innerHTML = info;
+  }
+  function closeLb() { lbEl.hidden = true; lbImg.removeAttribute("src"); }
+
+  // ---------- router ----------
+  var current = {};
+  function route() {
+    var hash = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    var parts = hash.split("/");
+    var r = { name: "home" };
+    if (parts[0] === "screens") r = { name: "screens" };
+    else if (parts[0] === "team") r = { name: "team", id: parts[1] };
+    else if (parts[0] === "folder" || parts[0] === "project") r = { name: "folder", id: parts[1] };
+    else if (parts[0] === "file") r = { name: "file", key: parts[1], tab: parts[2] || "pages" };
+    else if (parts[0] === "search") r = { name: "search", q: parts.slice(1).join("/") };
+    else if (parts[0] === "report") r = { name: "report" };
+    return r;
+  }
+  function render() {
+    var r = route();
+    var sameFile = current.name === "file" && r.name === "file" && current.key === r.key;
+    current = r;
+    renderSide(r);
+    var html;
+    if (r.name === "screens") html = viewScreens();
+    else if (r.name === "team") html = viewTeam(r.id);
+    else if (r.name === "folder") html = viewFolder(r.id);
+    else if (r.name === "file") html = viewFile(r.key, r.tab);
+    else if (r.name === "search") html = viewSearch(r.q);
+    else if (r.name === "report") html = viewReport();
+    else { html = viewHome(); currentList = []; }
+    main.innerHTML = html;
+    if (r.name === "file") { renderTab(byKey[r.key] || {}, r.tab); if (!sameFile) main.scrollTop = 0; }
+    else main.scrollTop = 0;
+    if (r.name !== "search") { var qi = document.getElementById("q"); if (document.activeElement !== qi) qi.value = ""; }
+    document.getElementById("side").classList.remove("open");
+  }
+  window.addEventListener("hashchange", render);
+
+  // ---------- events ----------
+  var qEl = document.getElementById("q"), qTimer;
+  qEl.addEventListener("input", function () {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { var v = qEl.value.trim(); location.hash = v ? "#/search/" + encodeURIComponent(v) : "#/"; }, 160);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!lbEl.hidden) {
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowRight") { lb.i = (lb.i + 1) % lb.list.length; showLb(); }
+      else if (e.key === "ArrowLeft") { lb.i = (lb.i - 1 + lb.list.length) % lb.list.length; showLb(); }
+      return;
+    }
+    if (e.key === "/" && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
+    if (e.key === "Escape" && document.activeElement === qEl) { qEl.value = ""; qEl.blur(); location.hash = "#/"; }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-action]");
+    if (!t) { if (e.target === lbStage) closeLb(); return; }
+    var a = t.getAttribute("data-action");
+    if (a === "open-screen") { e.preventDefault(); openScreen(t.getAttribute("data-key"), t.getAttribute("data-id")); }
+    else if (a === "lb-close") { closeLb(); }
+    else if (a === "lb-next") { lb.i = (lb.i + 1) % lb.list.length; showLb(); }
+    else if (a === "lb-prev") { lb.i = (lb.i - 1 + lb.list.length) % lb.list.length; showLb(); }
+    else if (a === "filter") { var k = t.getAttribute("data-kind"), v = t.getAttribute("data-value"); filters[k] = filters[k] === v ? null : v; store("filters", JSON.stringify(filters)); render(); }
+    else if (a === "more-screens") { screenLimit += SCREEN_PAGE * 2; var y = main.scrollTop; render(); main.scrollTop = y; }
+    else if (a === "page-mode") { pageMode = t.getAttribute("data-mode"); store("pageMode", pageMode); var y2 = main.scrollTop; render(); main.scrollTop = y2; }
+    else if (a === "menu") { document.getElementById("side").classList.toggle("open"); }
+    else if (a === "open-page-preview") { window.open(href(t.getAttribute("data-src")), "_blank"); }
+    else if (a === "ver-filter") {
+      var f = byKey[current.key], d = details[current.key] || {};
+      var all = d.versions || [], mode = t.getAttribute("data-mode");
+      t.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); });
+      document.getElementById("verList").innerHTML = versionRows(f, mode === "all" ? all : all.filter(function (v) { return v.label; }));
+    }
+  });
+  lbImg.addEventListener("click", function () { lbStage.classList.toggle("zoom"); });
+  var resizeTimer;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { if (current.name === "file" && pageMode === "canvas") { var y = main.scrollTop; render(); main.scrollTop = y; } }, 200); });
+
+  render();
+})();
+</script>
+</body>
+</html>

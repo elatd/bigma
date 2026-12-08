@@ -1,0 +1,43 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#f4f4f4"/>
+      <stop offset="1" stop-color="#cdcdcd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0a3cff" stop-opacity=".22"/>
+      <stop offset="0.6" stop-color="#0a3cff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#0a3cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bigma" cx="36%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#E3EAFF"/>
+      <stop offset=".3" stop-color="#6F8DFF"/>
+      <stop offset=".72" stop-color="#0A3CFF"/>
+      <stop offset="1" stop-color="#0424A6"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <circle cx="512" cy="540" r="400" fill="url(#glow)"/>
+    <rect x="100" y="100" width="824" height="412" fill="url(#rim)" opacity=".35"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="3"/>
+  <g filter="url(#shadow)">
+    <path d="M512 246 C 676 246, 782 370, 782 534 C 782 700, 664 800, 512 800 C 360 800, 242 700, 242 534 C 242 370, 348 246, 512 246 Z" fill="url(#bigma)"/>
+  </g>
+  <g transform="rotate(-8 512 530)">
+    <rect x="404" y="440" width="216" height="182" rx="20" fill="#ececec" fill-opacity=".16" stroke="#ececec" stroke-opacity=".95" stroke-width="15"/>
+    <line x1="404" y1="490" x2="620" y2="490" stroke="#ececec" stroke-opacity=".9" stroke-width="11"/>
+    <circle cx="436" cy="465" r="7" fill="#ececec" fill-opacity=".95"/>
+  </g>
+  <ellipse cx="424" cy="338" rx="98" ry="44" fill="#fff" opacity=".5" transform="rotate(-26 424 338)"/>
+  <ellipse cx="652" cy="706" rx="64" ry="17" fill="#fff" opacity=".14" transform="rotate(-26 652 706)"/>
+</svg>

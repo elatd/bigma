@@ -1,0 +1,27 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#33271d"/><stop offset="1" stop-color="#120d09"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6a53c" stop-opacity=".34"/><stop offset=".6" stop-color="#f6a53c" stop-opacity=".06"/><stop offset="1" stop-color="#f6a53c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="bead" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".35" stop-color="#FFC65C"/><stop offset="1" stop-color="#E27F16"/></radialGradient>
+    <radialGradient id="resin" cx="34%" cy="22%" r="95%"><stop offset="0" stop-color="#FFE3A8"/><stop offset=".32" stop-color="#FDB957"/><stop offset=".7" stop-color="#E27F16"/><stop offset="1" stop-color="#9E4507"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000" flood-opacity=".5"/></filter>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <!-- A silhouette on a 2x3 grid (u=170): dome, round counter, crossbar, two rounded legs -->
+    <path id="A" fill-rule="evenodd" d="M0 170 A170 170 0 0 1 340 170 L340 460 A50 50 0 0 1 240 460 L240 340 L100 340 L100 460 A50 50 0 0 1 0 460 Z M170 100 A70 70 0 1 0 170.01 100 Z"/>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <circle cx="512" cy="520" r="400" fill="url(#glow)"/>
+    <rect x="100" y="100" width="824" height="412" fill="url(#rim)" opacity=".3"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>
+  <defs>
+    <linearGradient id="fpart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD48A"/><stop offset="1" stop-color="#F29A2E"/></linearGradient>
+    <linearGradient id="apart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7922A"/><stop offset="1" stop-color="#B9520A"/></linearGradient>
+  </defs>
+  <g transform="translate(342 262)" filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="96">
+    <path d="M232 52 L322 448" stroke="url(#apart)"/>
+    <path d="M58 448 L58 52 L232 52 M58 262 L278 262" stroke="url(#fpart)"/>
+  </g>
+</svg>
